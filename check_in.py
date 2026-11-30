@@ -1,9 +1,3 @@
-"""Nghiệp vụ danh sách hành khách check-in chuyến VJ123 của Vietjet Air.
-
-Mỗi hành khách là một list: [mã đặt chỗ, họ tên, hành lý ký gửi (kg)].
-Danh sách luôn được xếp tăng dần theo mã đặt chỗ.
-"""
-
 SAMPLE_PASSENGERS = [
     ["AB123", "Nguyễn Minh An", 15],
     ["BK207", "Trần Thu Bình", 23],
@@ -84,7 +78,6 @@ def check_in(passengers, code_text, name, kg_text):
     Lỗi (danh sách giữ nguyên): thông báo của normalize_code, "Mã đặt chỗ <MÃ> đã check-in",
     "Họ tên không được để trống", "Hành lý phải là số nguyên từ 0 đến 40 kg"."""
     code = normalize_code(code_text)
-    # Kiểm tra tính hợp lệ trước khi thay đổi danh sách.
     position = 0
     while position < len(passengers) and passengers[position][0] < code:
         position += 1
@@ -102,7 +95,6 @@ def check_in(passengers, code_text, name, kg_text):
     if not 0 <= kg <= 40:
         raise ValueError("Hành lý phải là số nguyên từ 0 đến 40 kg")
 
-    # insert dịch chuyển các phần tử phía sau mà không làm mất thứ tự.
     passengers.insert(position, [code, clean_name, kg])
     return position + 1
 
